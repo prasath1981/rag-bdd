@@ -11,33 +11,14 @@ Simple RAG tool for BDD feature files:
 import os
 import re
 import argparse
-from typing import List, Dict, Tuple
+from typing import List, Dict
+from dotenv import load_dotenv
 from langchain.schema import Document
 from langchain.embeddings import HuggingFaceEmbeddings
 from langchain.vectorstores import Chroma
 from langchain.chat_models import ChatOpenAI
 
-# rag_bdd.py
-
-from dotenv import load_dotenv
-import os
-from langchain.chat_models import ChatOpenAI
-
-# 1. Load environment variables from .env file
 load_dotenv()
-
-# 2. Fetch API key
-api_key = os.getenv("OPENAI_API_KEY")
-
-# 3. Initialize OpenAI client
-llm = ChatOpenAI(
-    model_name="gpt-3.5-turbo",
-    temperature=0,
-    openai_api_key="<enter>"
-)
-
-# rest of your imports and RAG pipeline code go here...
-
 
 # -----------------------
 # Parser: Feature -> Scenarios (simple, regex-based)
